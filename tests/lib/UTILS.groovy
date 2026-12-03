@@ -92,9 +92,9 @@ class UTILS{
             }
 
             if (scenario.snapshot_include) {
-                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: [scenario.snapshot_ignore], include: [scenario.snapshot_include]))
+                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: scenario.snapshot_ignore ? [scenario.snapshot_ignore] : [], include: [scenario.snapshot_include]))
             } else {
-                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: [scenario.snapshot_ignore]))
+                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: scenario.snapshot_ignore ? [scenario.snapshot_ignore] : []))
             }
         }
 

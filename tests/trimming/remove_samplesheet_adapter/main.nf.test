@@ -9,7 +9,7 @@ nextflow_pipeline {
     test("User wants to skip trimming with the demultiplexer, and trim with fastp") {
         when {
             params {
-                input            = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input            = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs = true
                 outdir           = "$outputDir"
                 skip_tools       = 'falco'
@@ -51,7 +51,7 @@ nextflow_pipeline {
     test("User wants to trim with the demultiplexer") {
         when {
             params {
-                input                      = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input                      = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs           = true
                 outdir                     = "$outputDir"
                 remove_samplesheet_adapter = false
@@ -91,7 +91,7 @@ nextflow_pipeline {
     test("User wants to skip trimming all together") {
         when {
             params {
-                input                      = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input                      = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs           = true
                 outdir                     = "$outputDir"
                 remove_samplesheet_adapter = true
