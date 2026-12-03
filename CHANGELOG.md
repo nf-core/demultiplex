@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#435](https://github.com/nf-core/demultiplex/pull/435) Template update for nf-core/tools v4.2.1
 - [#438](https://github.com/nf-core/demultiplex/pull/438) Template update for nf-core/tools v4.2.2
 - [#439](https://github.com/nf-core/demultiplex/pull/439) Add deprecation notice for `bcl2fastq`, which Illumina stops supporting on 13 October 2027
-- [#441](https://github.com/nf-core/demultiplex/pull/441) **Breaking:** Replace `samshee` with `samplesheet-parser`; `--validator_strictness` and `--validator_schema` replace the samshee params
+- [#441](https://github.com/nf-core/demultiplex/pull/441) **Breaking:** Replace `samshee` with `samplesheet-parser`; see `Parameters`
 - [#443](https://github.com/nf-core/demultiplex/pull/443) Use test data from the nf-core/test-datasets `modules` branch where available
 - [#446](https://github.com/nf-core/demultiplex/pull/446) Run samplesheet validation in test profiles and pipeline tests
 
@@ -26,6 +26,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | Dependency | Old version | New version |
 | ---------- | ----------- | ----------- |
 | bclconvert | 4.5.4       | 4.6.2       |
+
+### `Parameters`
+
+| Old parameter             | New parameter            |
+| ------------------------- | ------------------------ |
+|                           | `--validator_strictness` |
+| `--file_schema_validator` | `--validator_schema`     |
+| `--json_schema_validator` |                          |
+| `--name_schema_validator` |                          |
+| `--v1_schema`             |                          |
 
 ## 1.8.0 - 2026-09-15
 
