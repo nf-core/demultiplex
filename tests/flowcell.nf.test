@@ -9,7 +9,7 @@ nextflow_pipeline {
             name: "Test single-flowcell input - BCL2FASTQ",
             tag: "flowcell",
             params: [
-                skip_tools: 'checkqc,samplesheetparser'
+                skip_tools: 'checkqc'
                 ]
         ],
         [
@@ -42,8 +42,7 @@ nextflow_pipeline {
                 flowcell_samplesheet: "https://huggingface.co/datasets/nf-core/demultiplex/resolve/main/testdata/Miniseq_truseq_smrna/SampleSheet.csv",
                 flowcell_lane: null,
                 flowcell_path: "https://huggingface.co/datasets/nf-core/demultiplex/resolve/main/testdata/Miniseq_truseq_smrna/Miniseq_truseq_smrna.tar.gz",
-                demultiplexer: "bclconvert",
-                skip_tools: 'samplesheetparser'
+                demultiplexer: "bclconvert"
             ]
         ],
         [

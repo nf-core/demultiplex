@@ -1,7 +1,7 @@
 {
     "Publish raw": {
         "content": [
-            13,
+            15,
             {
                 "BCLCONVERT": {
                     "bclconvert": "4.6.2"
@@ -14,6 +14,9 @@
                 },
                 "MD5SUM": {
                     "md5sum": 9.5
+                },
+                "SAMPLESHEETPARSER_VALIDATE": {
+                    "samplesheet-parser": "2.6.0"
                 },
                 "UNTAR_FLOWCELL": {
                     "untar": 1.34
@@ -273,7 +276,7 @@
                 "multiqc_bclconvert_bylane.txt:md5,2f779a97f3a5429454f62059a19856e6",
                 "multiqc_bclconvert_bysample.txt:md5,050bcb67b7babb0ad21c459a7de268cb",
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
-                "test_adapter.lane1_no_adapters.csv:md5,80921be4aa85eb59b672efa1b098bdf1",
+                "test_adapter.lane1_no_adapters.csv:md5,ee5db2e12754e069998b0a96e535238c",
                 "ControlMetricsOut.bin:md5,6d77b38d0793a6e1ce1e85706e488953",
                 "CorrectedIntMetricsOut.bin:md5,2bbf84d3be72734addaa2fe794711434",
                 "ErrorMetricsOut.bin:md5,38c88def138e9bb832539911affdb286",
@@ -291,7 +294,7 @@
                 "Quality_Metrics.csv:md5,6614accb1bb414fe312b17b81f5521f7",
                 "Quality_Tile_Metrics.csv:md5,cdc89fd2962bdd4a24f71e186112118a",
                 "RunInfo.xml:md5,03038959f4dd181c86bc97ae71fe270a",
-                "SampleSheet.csv:md5,80921be4aa85eb59b672efa1b098bdf1",
+                "SampleSheet.csv:md5,ee5db2e12754e069998b0a96e535238c",
                 "Top_Unknown_Barcodes.csv:md5,2e2faba761137f228e56bd3428453ccc",
                 "fastq_list.csv:md5,ae1470cd741e33b87a4ad26f849a50f9",
                 "Sample1_S1_L001.fastp.fastq.gz:md5,64639ff33d4b07d62a9079f88cbbd373",
@@ -355,7 +358,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-10-21T19:39:58.780798991",
+        "timestamp": "2026-12-03T13:53:38.949683995",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.0"
