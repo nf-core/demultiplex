@@ -191,6 +191,9 @@ To add your own rules, pass a JSON Schema (Draft 2020-12) file with `--validator
 
 To skip validation, add `samplesheetparser` to `--skip_tools`. The old `samshee` token still works for one release, with a deprecation warning.
 
+> [!NOTE]
+> `mkfastq` runs are not validated, because 10x Genomics index set names (for example `SI-P03-C9`) are not plain ACGTN sequences and would fail the index-character check.
+
 ### Updating the pipeline
 
 When you run the above command, Nextflow automatically pulls the pipeline code from GitHub and stores it as a cached version. When running the pipeline after this, it will always use the cached version if available - even if the pipeline has been updated since. To make sure that you're running the latest version of the pipeline, make sure that you regularly update the cached version of the pipeline:
