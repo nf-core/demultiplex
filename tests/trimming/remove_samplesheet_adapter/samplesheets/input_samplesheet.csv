@@ -1,3 +1,0 @@
-id,samplesheet,lane,flowcell
-test_adapter,https://raw.githubusercontent.com/nf-core/demultiplex/dafdfc5f29f16a7196c8f0379806fcf8cd1f24c7/tests/trimming/remove_samplesheet_adapter/samplesheets/illumina_adapters.csv,1,https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/illumina/bcl/flowcell_no_runparameters.tar.gz
-test_no_adapter,https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/illumina/bcl/flowcell_samplesheet.csv,1,https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/illumina/bcl/flowcell_no_runparameters.tar.gz

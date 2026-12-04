@@ -171,15 +171,15 @@ By default, when trimming is enabled (`--trim_fastq true`), only the trimmed FAS
 
 ## samplesheet-parser (Samplesheet validator)
 
-[samplesheet-parser](https://github.com/chaitanyakasaraneni/samplesheet-parser) checks the integrity of Illumina Sample Sheets (v1 and v2, auto-detected) for index, adapter, and structural issues before demultiplexing. It validates the sheet and fails the pipeline early on an error, rather than letting a malformed sheet reach the demultiplexer. The reporting output is not consumed downstream; the original sheet is passed through unchanged.
+[samplesheet-parser](https://github.com/chaitanyakasaraneni/samplesheet-parser) checks Illumina samplesheets (v1 and v2, auto-detected) for index, adapter and structural errors, and stops the pipeline before demultiplexing if it finds one. It runs only with `bcl2fastq` and `bclconvert`.
 
-How strict the check is can be tuned with `--validator_strictness`, which accepts one of:
+`--validator_strictness` sets how strict the check is:
 
-- `lenient` - minimum index distance of 2, no colour balance check
-- `standard` (default) - minimum index distance of 3, no colour balance check
-- `strict` - minimum index distance of 4, conservative colour balance check, and Illumina v2 conformance (index length against declared cycles, `RunName`, `FileFormatVersion`, bundled Illumina v2 JSON Schema)
+- `lenient`: minimum index distance of 2, no colour balance check
+- `standard` (default): minimum index distance of 3, no colour balance check
+- `strict`: minimum index distance of 4, conservative colour balance check, and Illumina v2 conformance checks
 
-For lab-specific rules beyond the built-in checks, pass a custom JSON Schema (Draft 2020-12) file with `--validator_schema`:
+To add your own rules, pass a JSON Schema (Draft 2020-12) file with `--validator_schema`:
 
 ```bash
 --validator_strictness strict
@@ -187,12 +187,12 @@ For lab-specific rules beyond the built-in checks, pass a custom JSON Schema (Dr
 ```
 
 > [!NOTE]
-> A JSON Schema may `$ref` an external document, including a samshee `urn:samshee:illuminav2/v1` reference, so schemas written for samshee can be reused.
+> Schemas written for samshee usually include samshee's built-in Illumina v2 rules with `"$ref": "urn:samshee:illuminav2/v1"`. samplesheet-parser replaces that reference with its own Illumina v2 schema, which is more lenient: for example, it accepts an empty `Index2` for single-index samples, which samshee's schema rejects.
 
-To skip validation entirely, add `samplesheetparser` to `--skip_tools`. The old `samshee` token is still accepted as a deprecated alias for one release and emits a warning.
+To skip validation, add `samplesheetparser` to `--skip_tools`. The old `samshee` token still works for one release, with a deprecation warning.
 
 > [!NOTE]
-> `mkfastq` runs are not validated by samplesheet-parser, because 10x Genomics index set names (for example `SI-P03-C9`) are not plain ACGTN sequences and would fail the index-character check.
+> `mkfastq` runs are not validated, because 10x Genomics index set names (for example `SI-P03-C9`) are not plain ACGTN sequences and would fail the index-character check.
 
 ### Updating the pipeline
 

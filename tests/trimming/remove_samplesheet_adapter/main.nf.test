@@ -9,10 +9,10 @@ nextflow_pipeline {
     test("User wants to skip trimming with the demultiplexer, and trim with fastp") {
         when {
             params {
-                input            = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input            = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs = true
                 outdir           = "$outputDir"
-                skip_tools       = 'samplesheetparser,falco' // Skip samplesheet validation on these trimming-focused test samplesheets
+                skip_tools       = 'falco'
                 // NOTE: This is the default behavior, so we don't need to set these params but leaving them here for clarity
                 // remove_samplesheet_adapter = true
                 // trim_fastq    = true
@@ -51,11 +51,11 @@ nextflow_pipeline {
     test("User wants to trim with the demultiplexer") {
         when {
             params {
-                input                      = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input                      = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs           = true
                 outdir                     = "$outputDir"
                 remove_samplesheet_adapter = false
-                skip_tools                 = 'samplesheetparser,falco' // Skip samplesheet validation on these trimming-focused test samplesheets
+                skip_tools                 = 'falco'
                 trim_fastq                 = false
             }
         }
@@ -91,11 +91,11 @@ nextflow_pipeline {
     test("User wants to skip trimming all together") {
         when {
             params {
-                input                      = "${projectDir}/tests/trimming/remove_samplesheet_adapter/samplesheets/input_samplesheet.csv"
+                input                      = 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/samplesheet/1.3.0/adapter_samplesheet.csv'
                 optional_outputs           = true
                 outdir                     = "$outputDir"
                 remove_samplesheet_adapter = true
-                skip_tools                 = 'samplesheetparser,falco' // Skip samplesheet validation on these trimming-focused test samplesheets
+                skip_tools                 = 'falco'
                 trim_fastq                 = false
             }
         }
