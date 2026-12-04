@@ -187,7 +187,7 @@ To add your own rules, pass a JSON Schema (Draft 2020-12) file with `--validator
 ```
 
 > [!NOTE]
-> Schemas written for samshee usually include samshee's built-in Illumina v2 rules with `"$ref": "urn:samshee:illuminav2/v1"`. samplesheet-parser replaces that reference with its own Illumina v2 schema, which is more lenient (it accepts per-sample `OverrideCycles`, for example). A samshee schema can therefore pass sheets that samshee rejected.
+> Schemas written for samshee usually include samshee's built-in Illumina v2 rules with `"$ref": "urn:samshee:illuminav2/v1"`. samplesheet-parser replaces that reference with its own Illumina v2 schema, which is more lenient: for example, it accepts an empty `Index2` for single-index samples, which samshee's schema rejects.
 
 To skip validation, add `samplesheetparser` to `--skip_tools`. The old `samshee` token still works for one release, with a deprecation warning.
 
