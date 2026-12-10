@@ -21,11 +21,11 @@ nextflow_pipeline {
 
         then {
             // stable_name: All files + folders in ${params.outdir}/ with a stable name
-            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_name = getAllFilesFromPath(params.outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_path: All files in ${params.outdir}/ with stable content
-            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def stable_path = getAllFilesFromPath(params.outdir, relative: false, ignoreFile: 'tests/.nftignore')
             // samplesheet: All samplesheets in ${params.outdir}/samplesheet/
-            def samplesheet = getAllFilesFromDir(params.outdir, include: ['samplesheet/*_samplesheet.csv'])
+            def samplesheet = getAllFilesFromPath(params.outdir, relative: false, include: ['samplesheet/*_samplesheet.csv'])
             assert workflow.success
             assertAll(
                 { assert snapshot(
@@ -62,11 +62,11 @@ nextflow_pipeline {
 
         then {
             // stable_name: All files + folders in ${params.outdir}/ with a stable name
-            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_name = getAllFilesFromPath(params.outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_path: All files in ${params.outdir}/ with stable content
-            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def stable_path = getAllFilesFromPath(params.outdir, relative: false, ignoreFile: 'tests/.nftignore')
             // samplesheet: All samplesheets in ${params.outdir}/samplesheet/
-            def samplesheet = getAllFilesFromDir(params.outdir, include: ['samplesheet/*_samplesheet.csv'])
+            def samplesheet = getAllFilesFromPath(params.outdir, relative: false, include: ['samplesheet/*_samplesheet.csv'])
             assert workflow.success
             assertAll(
                 { assert snapshot(
@@ -102,11 +102,11 @@ nextflow_pipeline {
 
         then {
             // stable_name: All files + folders in ${params.outdir}/ with a stable name
-            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_name = getAllFilesFromPath(params.outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_path: All files in ${params.outdir}/ with stable content
-            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def stable_path = getAllFilesFromPath(params.outdir, relative: false, ignoreFile: 'tests/.nftignore')
             // samplesheet: All samplesheets in ${params.outdir}/samplesheet/
-            def samplesheet = getAllFilesFromDir(params.outdir, include: ['samplesheet/*_samplesheet.csv'])
+            def samplesheet = getAllFilesFromPath(params.outdir, relative: false, include: ['samplesheet/*_samplesheet.csv'])
             assert workflow.success
             assertAll(
                 { assert snapshot(

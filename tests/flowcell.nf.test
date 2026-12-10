@@ -71,7 +71,6 @@ nextflow_pipeline {
             params: [
                 flowcell_samplesheet: 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/testdata/MiSeq/SampleSheet_duplicate_index.csv',
             ],
-            snapshot: "stdout,stderr",
             snapshot_include: "DUPLICATE_INDEX",
             failure: true
         ],
@@ -81,7 +80,6 @@ nextflow_pipeline {
             params: [
                 flowcell_samplesheet: 'https://raw.githubusercontent.com/nf-core/test-datasets/demultiplex/testdata/MiSeq/SampleSheet_mixed_v1_v2.csv',
             ],
-            snapshot: "stdout,stderr",
             snapshot_include: "FileFormatVersion",
             failure: true
         ]
