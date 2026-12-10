@@ -23,7 +23,7 @@
                 },
                 "skip_tools": {
                     "type": "string",
-                    "pattern": "^((fastp|fastqc|kraken|multiqc|checkqc|falco|md5sum|samplesheetparser|samshee)?,?)*(?<!,)$",
+                    "pattern": "^(?i:((fastp|fastqc|kraken|multiqc|checkqc|falco|md5sum|samplesheetparser|samshee)?,?)*)(?<!,)$",
                     "description": "Comma-separated list of tools to skip (fastp,fastqc,kraken,multiqc,checkqc,falco,md5sum,samplesheetparser). The old 'samshee' token is accepted as a deprecated alias for 'samplesheetparser'."
                 },
                 "sample_size": {

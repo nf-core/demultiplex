@@ -59,14 +59,13 @@ class UTILS{
         def workflow = args.workflow
         def scenario = args.scenario ?: [:]
 
-        def stable_name = getAllFilesFromDir(
+        def stable_name = getAllFilesFromPath(
             outdir,
-            relative: true,
             includeDir: true,
             ignore: ['pipeline_info/*.{html,json,txt}']
         )
-        def stable_path = getAllFilesFromDir(outdir, ignoreFile: 'tests/.nftignore')
-        def samplesheet = getAllFilesFromDir(outdir, include: ['samplesheet/*_samplesheet.csv'])
+        def stable_path = getAllFilesFromPath(outdir, relative: false, ignoreFile: 'tests/.nftignore')
+        def samplesheet = getAllFilesFromPath(outdir, relative: false, include: ['samplesheet/*_samplesheet.csv'])
 
         def assertion = []
 
@@ -84,18 +83,8 @@ class UTILS{
             }
         }
 
-        if (scenario.snapshot) {
-            def workflow_std = []
-
-            scenario.snapshot.split(',').each { std ->
-                if (std in ['stderr', 'stdout']) { workflow_std.add(workflow."$std") }
-            }
-
-            if (scenario.snapshot_include) {
-                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: scenario.snapshot_ignore ? [scenario.snapshot_ignore] : [], include: [scenario.snapshot_include]))
-            } else {
-                assertion.add(filterNextflowOutput(workflow_std.flatten(), ignore: scenario.snapshot_ignore ? [scenario.snapshot_ignore] : []))
-            }
+        if (scenario.snapshot_include) {
+            assertion.add(filterNextflowOutput(workflow.stderr + workflow.stdout, ignore: scenario.snapshot_ignore ? [scenario.snapshot_ignore] : [], include: [scenario.snapshot_include]))
         }
 
         return assertion

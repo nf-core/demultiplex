@@ -10,7 +10,7 @@
                     "fastp": "1.1.0"
                 },
                 "MD5SUM": {
-                    "md5sum": 9.5
+                    "md5sum": "9.5"
                 },
                 "MGIKIT_DEMULTIPLEX": {
                     "mgikit": "2.1.0"
