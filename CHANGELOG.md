@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#441](https://github.com/nf-core/demultiplex/pull/441) **Breaking:** Replace `samshee` with `samplesheet-parser`; see `Parameters`
 - [#443](https://github.com/nf-core/demultiplex/pull/443) Use test data from the nf-core/test-datasets `modules` branch where available
 - [#446](https://github.com/nf-core/demultiplex/pull/446) Run samplesheet validation in test profiles and pipeline tests; add validation failure tests
-- [#448](https://github.com/nf-core/demultiplex/pull/448) `--skip_tools` is now case-insensitive (e.g. `--skip_tools FastQC,MultiQC`)
+- [#448](https://github.com/nf-core/demultiplex/pull/448) `--skip_tools` is now case-insensitive
 
 ### `Fixed`
 
