@@ -14,10 +14,10 @@
                 },
                 "KRAKEN2": {
                     "kraken2": "2.1.6",
-                    "pigz": 2.8
+                    "pigz": "2.8"
                 },
                 "MD5SUM": {
-                    "md5sum": 9.5
+                    "md5sum": "9.5"
                 },
                 "SAMPLESHEETPARSER_VALIDATE": {
                     "samplesheet-parser": "2.6.0"
@@ -26,10 +26,10 @@
                     "seqtk": "1.4-r122"
                 },
                 "UNTAR_FLOWCELL": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 },
                 "UNTAR_KRAKEN_DB": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 }
             },
             [

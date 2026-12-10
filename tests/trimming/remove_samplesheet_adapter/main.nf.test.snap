@@ -10,13 +10,13 @@
                     "fastp": "1.1.0"
                 },
                 "MD5SUM": {
-                    "md5sum": 9.5
+                    "md5sum": "9.5"
                 },
                 "SAMPLESHEETPARSER_VALIDATE": {
                     "samplesheet-parser": "2.6.0"
                 },
                 "UNTAR_FLOWCELL": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 }
             },
             [
@@ -288,13 +288,13 @@
                     "bclconvert": "4.6.2"
                 },
                 "MD5SUM": {
-                    "md5sum": 9.5
+                    "md5sum": "9.5"
                 },
                 "SAMPLESHEETPARSER_VALIDATE": {
                     "samplesheet-parser": "2.6.0"
                 },
                 "UNTAR_FLOWCELL": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 }
             },
             [
@@ -520,13 +520,13 @@
                     "bclconvert": "4.6.2"
                 },
                 "MD5SUM": {
-                    "md5sum": 9.5
+                    "md5sum": "9.5"
                 },
                 "SAMPLESHEETPARSER_VALIDATE": {
                     "samplesheet-parser": "2.6.0"
                 },
                 "UNTAR_FLOWCELL": {
-                    "untar": 1.34
+                    "untar": "1.34"
                 }
             },
             [
