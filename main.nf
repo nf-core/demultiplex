@@ -31,6 +31,7 @@ include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_demu
 workflow NFCORE_DEMULTIPLEX {
     take:
     samplesheet // channel: samplesheet read in from --input
+    skip_tools  // list: lowercased --skip_tools
 
     main:
 
@@ -44,6 +45,7 @@ workflow NFCORE_DEMULTIPLEX {
         params.multiqc_methods_description,
         params.outdir,
         params.publish_raw_fastq,
+        skip_tools,
     )
 
     emit:
@@ -72,6 +74,8 @@ workflow NFCORE_DEMULTIPLEX {
 workflow {
 
     main:
+    def skip_tools = (params.skip_tools ?: '').toLowerCase().tokenize(',')
+
     //
     // SUBWORKFLOW: Run initialisation tasks
     //
@@ -94,7 +98,8 @@ workflow {
 
     // WORKFLOW: Run main workflow
     NFCORE_DEMULTIPLEX(
-        PIPELINE_INITIALISATION.out.samplesheet
+        PIPELINE_INITIALISATION.out.samplesheet,
+        skip_tools,
     )
 
     //

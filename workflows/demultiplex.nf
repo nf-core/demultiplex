@@ -55,6 +55,7 @@ workflow DEMULTIPLEX {
     multiqc_methods_description
     outdir
     publish_raw_fastq
+    skip_tools // list: lowercased --skip_tools
 
     main:
     // Value inputs
@@ -62,8 +63,6 @@ workflow DEMULTIPLEX {
     // string: bases2fastq, bcl2fastq, bclconvert, fqtk, sgdemux, mkfastq
     trim_fastq = params.trim_fastq
     // boolean: true, false
-    skip_tools = params.skip_tools ? params.skip_tools.split(',') : []
-    // list: [falco, fastp, multiqc]
     if ("samshee" in skip_tools) {
         log.warn("The 'samshee' skip_tools token is deprecated and will be removed in a future release; use 'samplesheetparser' instead.")
         skip_tools = skip_tools.collect { tool -> tool == "samshee" ? "samplesheetparser" : tool }
